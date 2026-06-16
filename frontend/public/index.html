@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convention de Stage </title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:#185FA5; --blue-light:#E6F1FB; --blue-dark:#0C447C;
+  --teal:#0F6E56; --teal-light:#E1F5EE;
+  --amber:#854F0B; --amber-light:#FAEEDA;
+  --gray:#5F5E5A; --gray-light:#F1EFE8; --gray-border:#D3D1C7;
+  --red-text:#A32D2D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#F7F6F2;color:#1a1a18;min-height:100vh}
+.site-header{background:white;border-bottom:.5px solid var(--gray-border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:96px;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-badge{background:var(--blue);color:white;font-size:11px;font-weight:600;letter-spacing:.05em;padding:3px 8px;border-radius:4px}
+.logo-text{font-size:13px;font-weight:500;color:var(--gray)}
+.header-logo{height:72px;width:auto;object-fit:contain;display:block;max-width:200px}
+.header-center{position:absolute;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px}
+.header-center-title{font-size:13px;font-weight:600;color:#1a1a18;letter-spacing:.01em}
+.header-center-sub{font-size:11px;color:var(--gray)}
+.header-right{display:flex;align-items:center;gap:12px}
+.progress-bar{background:white;border-bottom:.5px solid var(--gray-border);padding:.75rem 2rem}
+.steps{display:flex;align-items:center;max-width:700px;margin:0 auto}
+.step-item{display:flex;align-items:center;flex:1}
+.step-circle{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--gray-border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--gray);background:white;flex-shrink:0;transition:all .25s}
+.step-circle.active{border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+.step-circle.done{border-color:var(--teal);background:var(--teal);color:white}
+.step-label{font-size:11px;color:var(--gray);margin-left:6px;white-space:nowrap}
+.step-label.active{color:var(--blue);font-weight:500}
+.step-label.done{color:var(--teal)}
+.step-conn{flex:1;height:1.5px;background:var(--gray-border);margin:0 6px;transition:background .25s}
+.step-conn.done{background:var(--teal)}
+.main{max-width:740px;margin:2rem auto;padding:0 1.25rem 5rem}
+.card{background:white;border:.5px solid var(--gray-border);border-radius:12px;padding:1.75rem;margin-bottom:1.25rem}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--gray);margin-bottom:3px}
+.card-title{font-size:18px;font-weight:600;margin-bottom:1.25rem;display:flex;align-items:center;gap:8px}
+.card-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.icon-b{background:var(--blue-light);color:var(--blue)}
+.icon-t{background:var(--teal-light);color:var(--teal)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.875rem 1.25rem}
+.grid.full{grid-template-columns:1fr}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg.span2{grid-column:1/-1}
+label{font-size:13px;font-weight:500;color:#444441}
+.req::after{content:' *';color:var(--red-text)}
+input,select,textarea{font-family:'Inter',sans-serif;font-size:14px;padding:8px 11px;border:.5px solid #B4B2A9;border-radius:8px;background:#FAFAF8;color:#1a1a18;transition:border-color .15s;outline:none;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);background:white;box-shadow:0 0 0 3px rgba(24,95,165,.08)}
+input[readonly]{background:var(--gray-light);color:var(--gray);cursor:default}
+textarea{resize:vertical;min-height:90px;line-height:1.6}
+.info{border-radius:8px;padding:11px 14px;font-size:13px;line-height:1.6;margin-bottom:1.25rem;display:flex;gap:8px}
+.info.blue{background:var(--blue-light);color:var(--blue-dark);border:.5px solid #B5D4F4}
+.info.amber{background:var(--amber-light);color:var(--amber);border:.5px solid #FAC775}
+.info.teal{background:var(--teal-light);color:#085041;border:.5px solid #9FE1CB}
+.info.red{background:#FCEBEB;color:var(--red-text);border:.5px solid #F7C1C1}
+.formation-grid{display:grid;gap:7px}
+.fopt{display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border:.5px solid var(--gray-border);border-radius:8px;cursor:pointer;transition:all .15s;background:#FAFAF8}
+.fopt:hover{border-color:var(--blue);background:var(--blue-light)}
+.fopt.sel{border-color:var(--blue);background:var(--blue-light)}
+.fopt input[type=radio]{width:15px;height:15px;flex-shrink:0;margin-top:1px;accent-color:var(--blue);padding:0;background:none;border:none;box-shadow:none}
+.fopt-label{font-size:13px;line-height:1.4}
+.fbadge{display:inline-block;font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;background:var(--blue-light);color:var(--blue);margin-left:5px;vertical-align:middle}
+.fopt.sel .fbadge{background:var(--blue);color:white}
+.sign-zone{border:.5px solid var(--gray-border);border-radius:8px;padding:14px;background:#FAFAF8}
+.sig-canvas{width:100%;height:90px;border:.5px dashed #B4B2A9;border-radius:6px;background:white;cursor:crosshair;display:block;touch-action:none}
+.sig-hint{font-size:11px;color:var(--gray);margin-top:5px}
+.sig-clear{font-size:12px;color:var(--blue);background:none;border:none;cursor:pointer;padding:3px 0;font-family:inherit}
+.sig-clear:hover{text-decoration:underline}
+.btn-row{display:flex;justify-content:flex-end;gap:10px;margin-top:1.75rem}
+.btn{font-family:'Inter',sans-serif;font-size:14px;font-weight:500;padding:9px 22px;border-radius:8px;cursor:pointer;border:.5px solid transparent;transition:all .15s;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:var(--blue);color:white;border-color:var(--blue)}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-primary:disabled{opacity:.55;cursor:default}
+.btn-secondary{background:white;color:#444441;border-color:#B4B2A9}
+.btn-secondary:hover{background:var(--gray-light)}
+.btn-success{background:var(--teal);color:white;border-color:var(--teal)}
+.btn-success:hover{background:#085041}
+.btn-success:disabled{opacity:.55;cursor:default}
+.success-banner{background:var(--teal-light);border:.5px solid #9FE1CB;border-radius:12px;padding:1.75rem;text-align:center;margin-bottom:1.5rem}
+.success-icon{width:52px;height:52px;border-radius:50%;background:var(--teal);color:white;font-size:22px;display:flex;align-items:center;justify-content:center;margin:0 auto .875rem}
+.success-title{font-size:20px;font-weight:600;color:#085041;margin-bottom:6px}
+.success-sub{font-size:13px;color:var(--teal);line-height:1.6}
+.rdiv{font-size:14px;padding:8px 11px;border:.5px solid var(--gray-border);border-radius:8px;background:var(--gray-light);color:var(--gray);min-height:36px}
+.sum-label{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--gray);margin-bottom:8px;padding-bottom:5px;border-bottom:.5px solid var(--gray-border)}
+.sum-row{display:flex;padding:5px 0;font-size:13px;border-bottom:.5px solid #F1EFE8}
+.sk{color:var(--gray);width:160px;flex-shrink:0}
+.sv{color:#1a1a18;font-weight:500;flex:1}
+.sig-row-final{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.875rem;margin-top:1.25rem}
+.sig-cell{border:.5px solid var(--gray-border);border-radius:8px;padding:10px;text-align:center;font-size:12px;color:var(--gray)}
+.sig-cell strong{display:block;font-size:13px;color:#1a1a18;margin-bottom:6px}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:white;border-radius:50%;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.screen{display:none}
+.screen.on{display:block}
+@media(max-width:580px){
+  .grid{grid-template-columns:1fr}
+  .fg.span2{grid-column:1}
+  .sig-row-final{grid-template-columns:1fr}
+  .main{padding:0 .875rem 4rem}
+  .steps{gap:0}
+  .step-label{display:none}
+  .site-header{height:64px;padding:0 1rem}
+  .header-logo{height:40px;max-width:110px}
+  .header-center{display:none}
+  #role-tag{display:none}
+  .sig-canvas{height:110px}
+  .card{padding:1.25rem}
+  .card-title{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <img src="/images/Logo%20GIT.png" alt="Geneva Institute of Technology" class="header-logo">
+  <div class="header-center">
+    <span class="header-center-title">Convention de Stage</span>
+    <span class="header-center-sub"></span>
+  </div>
+  <div class="header-right">
+    <span id="role-tag" style="font-size:12px;background:var(--blue-light);color:var(--blue);padding:3px 10px;border-radius:4px;font-weight:500"></span>
+    <img src="/images/Logo%20Satom.png" alt="ESTIAM" class="header-logo">
+  </div>
+</header>
+
+<div class="progress-bar">
+  <div class="steps">
+    <div class="step-item"><div class="step-circle" id="sc1">1</div><span class="step-label" id="sl1">Étudiant·e</span></div>
+    <div class="step-conn" id="cn1"></div>
+    <div class="step-item"><div class="step-circle" id="sc2">2</div><span class="step-label" id="sl2">Entreprise</span></div>
+    <div class="step-conn" id="cn2"></div>
+    <div class="step-item"><div class="step-circle" id="sc3">3</div><span class="step-label" id="sl3">École</span></div>
+    <div class="step-conn" id="cn3"></div>
+    <div class="step-item"><div class="step-circle" id="sc4">✓</div><span class="step-label" id="sl4">Finalisé</span></div>
+  </div>
+</div>
+
+<main class="main">
+
+<!-- ── ÉTUDIANT ─────────────────────────────────────────────── -->
+<div class="screen on" id="s-etudiant">
+  <div class="info blue">ℹ Remplissez vos informations et celles de votre entreprise d'accueil. L'entreprise recevra un e-mail sécurisé pour compléter sa partie.</div>
+
+  <div class="card">
+    <div class="eyebrow">Partie 1</div>
+    <div class="card-title"><div class="card-icon icon-b">👤</div>Informations de l'étudiant·e</div>
+    <div class="grid">
+      <div class="fg"><label class="req">Nom</label><input id="s-nom" type="text" placeholder="NOM"></div>
+      <div class="fg"><label class="req">Prénom</label><input id="s-prenom" type="text" placeholder="Prénom"></div>
+      <div class="fg"><label class="req">Date de naissance</label><input id="s-ddn" type="date"></div>
+      <div class="fg"><label class="req">Téléphone</label><input id="s-tel" type="tel" placeholder="+41 XX XXX XX XX"></div>
+      <div class="fg span2"><label class="req">Adresse complète</label><input id="s-adresse" type="text" placeholder="Rue, NPA Ville"></div>
+      <div class="fg span2"><label class="req">E-mail</label><input id="s-email" type="email" placeholder="prenom.nom@email.com"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">Partie 2</div>
+    <div class="card-title"><div class="card-icon icon-b">🎓</div>Formation concernée</div>
+    <div class="formation-grid">
+      <label class="fopt"><input type="radio" name="formation" value="CFC BAC+1"><span class="fopt-label">CFC Informaticien.ne Exploitation et Infrastructure <span class="fbadge">BAC+1</span></span></label>
+      <label class="fopt"><input type="radio" name="formation" value="CFC BAC+2"><span class="fopt-label">CFC Informaticien.ne Exploitation et Infrastructure <span class="fbadge">BAC+2</span></span></label>
+      <label class="fopt"><input type="radio" name="formation" value="CFC BAC+3 Cyber"><span class="fopt-label">CFC — Cybersecurity Cloud Systems &amp; Networks <span class="fbadge">BAC+3</span></span></label>
+      <label class="fopt"><input type="radio" name="formation" value="CFC BAC+3 Data"><span class="fopt-label">CFC — Data &amp; Application Design <span class="fbadge">BAC+3</span></span></label>
+      <label class="fopt"><input type="radio" name="formation" value="CFC BAC+4 Cyber"><span class="fopt-label">CFC — Cybersecurity Cloud Systems &amp; Networks <span class="fbadge">BAC+4</span></span></label>
+      <label class="fopt"><input type="radio" name="formation" value="CFC BAC+4 BigData"><span class="fopt-label">CFC — Big Data &amp; Artificial Intelligence <span class="fbadge">BAC+4</span></span></label>
+      <label class="fopt"><input type="radio" name="formation" value="CFC BAC+ Web"><span class="fopt-label">CFC — Web &amp; Mobile Development <span class="fbadge">BAC+</span></span></label>
+      <label class="fopt"><input type="radio" name="formation" value="BAC+5 Cyber"><span class="fopt-label">BAC+5 — Cybersecurity Cloud Systems &amp; Networks</span></label>
+      <label class="fopt"><input type="radio" name="formation" value="BAC+5 BigData"><span class="fopt-label">BAC+5 — Big Data &amp; Artificial Intelligence</span></label>
+      <label class="fopt"><input type="radio" name="formation" value="BAC+5 Web"><span class="fopt-label">BAC+5 — Web &amp; Mobile Development</span></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">Partie 3</div>
+    <div class="card-title"><div class="card-icon icon-b">🏢</div>E-mail de l'entreprise d'accueil</div>
+    <div class="info amber">⚠ Saisissez l'adresse e-mail du responsable de stage dans l'entreprise. Un lien sécurisé lui sera envoyé.</div>
+    <div class="grid full">
+      <div class="fg"><label class="req">E-mail du responsable de stage</label><input id="s-ent-email" type="email" placeholder="responsable@entreprise.ch"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">Signature</div>
+    <div class="card-title"><div class="card-icon icon-b">✍️</div>Signature de l'étudiant·e</div>
+    <div class="sign-zone">
+      <label style="font-size:13px;font-weight:500;color:#444441;margin-bottom:7px;display:block">Signez dans le cadre</label>
+      <canvas class="sig-canvas" id="sig-stu" width="680" height="90"></canvas>
+      <div class="sig-hint">Maintenez le clic et dessinez votre signature</div>
+      <button class="sig-clear" onclick="clearSig('sig-stu')">✕ Effacer</button>
+    </div>
+  </div>
+
+  <div id="s-error" class="info red" style="display:none"></div>
+  <div class="btn-row">
+    <button class="btn btn-primary" id="btn-stu" onclick="submitEtudiant()">Envoyer à l'entreprise →</button>
+  </div>
+</div>
+
+<!-- ── ATTENTE (étudiant soumis) ────────────────────────────── -->
+<div class="screen" id="s-sent">
+  <div class="success-banner">
+    <div class="success-icon">✓</div>
+    <div class="success-title">E-mail envoyé à l'entreprise !</div>
+    <div class="success-sub">Le responsable de stage recevra un lien sécurisé pour compléter sa partie.<br>Vous serez notifié·e par e-mail à chaque étape.</div>
+  </div>
+  <div class="card">
+    <p style="font-size:14px;color:var(--gray);line-height:1.7">La convention suivra ce parcours :<br><strong>1. Vous</strong> (fait ✓) → <strong>2. Entreprise</strong> (lien envoyé) → <strong>3. École</strong> → <strong>Document PDF final</strong> envoyé aux 3 parties.</p>
+  </div>
+</div>
+
+<!-- ── ENTREPRISE ───────────────────────────────────────────── -->
+<div class="screen" id="s-entreprise">
+  <div class="info teal">ℹ Les informations de l'étudiant·e sont pré-remplies. Complétez les détails de l'entreprise et du stage, puis signez.</div>
+
+  <div class="card">
+    <div class="eyebrow">Rappel</div>
+    <div class="card-title"><div class="card-icon icon-t">👤</div>Étudiant·e concerné·e</div>
+    <div class="grid">
+      <div class="fg"><label>Nom</label><div class="rdiv" id="r-nom">—</div></div>
+      <div class="fg"><label>Prénom</label><div class="rdiv" id="r-prenom">—</div></div>
+      <div class="fg span2"><label>Formation</label><div class="rdiv" id="r-formation">—</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">Partie A</div>
+    <div class="card-title"><div class="card-icon icon-t">🏢</div>Informations de l'entreprise</div>
+    <div class="grid">
+      <div class="fg span2"><label class="req">Nom de l'entreprise</label><input id="e-nom" type="text" placeholder="Entreprise SA"></div>
+      <div class="fg span2"><label class="req">Adresse complète</label><input id="e-adresse" type="text" placeholder="Rue, NPA Ville"></div>
+      <div class="fg"><label class="req">Responsable de stage</label><input id="e-resp" type="text" placeholder="Prénom NOM"></div>
+      <div class="fg"><label class="req">Fonction</label><input id="e-fct" type="text" placeholder="ex: Directeur RH"></div>
+      <div class="fg"><label class="req">E-mail</label><input id="e-email" type="email" placeholder="resp@entreprise.ch"></div>
+      <div class="fg"><label>Téléphone</label><input id="e-tel" type="tel" placeholder="+41 XX XXX XX XX"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">Partie B</div>
+    <div class="card-title"><div class="card-icon icon-t">📋</div>Conditions du stage</div>
+    <div class="grid">
+      <div class="fg"><label class="req">Date de début</label><input id="e-debut" type="date"></div>
+      <div class="fg"><label class="req">Date de fin</label><input id="e-fin" type="date"></div>
+      <div class="fg"><label>Rémunération mensuelle brute</label><input id="e-remun" type="text" placeholder="ex: CHF 800.–"></div>
+      <div class="fg"><label>Taux d'occupation</label>
+        <select id="e-taux">
+          <option value="">— Sélectionner —</option>
+          <option>100%</option><option>80%</option><option>60%</option><option>50%</option>
+        </select>
+      </div>
+      <div class="fg"><label class="req">Fonction du/de la stagiaire</label><input id="e-sfct" type="text" placeholder="ex: Développeur·se Data"></div>
+      <div class="fg"><label>Période d'essai</label><input id="e-essai" type="text" placeholder="ex: 1 mois (facultatif)"></div>
+      <div class="fg"><label>Vacances (jours) *</label><input id="e-vacances" type="number" placeholder="ex: 10" min="0"></div>
+      <div class="fg"><label>Autres avantages</label><input id="e-avantages" type="text" placeholder="ex: repas, transport"></div>
+      <div class="fg span2"><label class="req">Missions principales</label><textarea id="e-missions" placeholder="Décrivez les missions confiées..."></textarea></div>
+      <div class="fg span2">
+        <label>Temps de travail dédié au travail de diplôme — Art. 11 <span style="font-weight:400;color:var(--gray)">(facultatif)</span></label>
+        <textarea id="e-temps-diplome" placeholder="Si accordé : préciser les plages horaires (ex : 4h/semaine les 2 derniers mois du stage). Laisser vide si non accordé." style="min-height:60px"></textarea>
+      </div>
+      <div class="fg"><label class="req">Lieu de signature de la convention</label><input id="e-lieu" type="text" placeholder="ex : Genève"></div>
+    </div>
+    <div style="font-size:11px;color:var(--gray);margin-top:6px">* Obligatoire dès 3 mois de stage en Suisse</div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">Clauses de la convention</div>
+    <div class="card-title"><div class="card-icon icon-t">📋</div>Devoirs et prestations des parties</div>
+    <div class="info teal">ℹ Le stage de formation a pour objectif de permettre l'application pratique de l'enseignement dispensé à l'école. La convention est signée par 3 parties : <strong>l'entreprise, l'étudiant(e) et l'école</strong>.</div>
+
+    <div style="margin-bottom:1rem">
+      <div class="sum-label">L'entreprise s'engage à</div>
+      <ul style="margin:0;padding-left:18px;font-size:13px;line-height:2;color:#2a2a28">
+        <li>Obtenir les <strong>autorisations de travail</strong> nécessaires auprès de l'autorité cantonale compétente concernant le stagiaire engagé.</li>
+        <li>Accueillir le stagiaire et lui donner les moyens de réussir sa mission.</li>
+        <li>Désigner un <strong>tuteur expérimenté</strong>, chargé de guider et de conseiller le stagiaire.</li>
+        <li>Informer le stagiaire sur les objectifs à atteindre avec un <strong>cahier des charges précis</strong>.</li>
+        <li>Mettre à sa disposition les outils et instruments nécessaires à la réussite de sa tâche.</li>
+        <li><strong>Établir une attestation de stage</strong> à la fin de celui-ci.</li>
+        <li>Annoncer le stagiaire à son <strong>assurance accident</strong>.</li>
+      </ul>
+    </div>
+
+    <div style="margin-bottom:1rem">
+      <div class="sum-label">Le stagiaire s'engage à</div>
+      <ul style="margin:0;padding-left:18px;font-size:13px;line-height:2;color:#2a2a28">
+        <li>Accomplir les tâches confiées par l'entreprise avec soin et selon ses compétences.</li>
+        <li>Se conformer aux règles et directives de l'entreprise.</li>
+        <li>Observer un devoir de <strong>diligence et de discrétion</strong>, notamment une obligation de confidentialité.</li>
+        <li>Être couvert(e) par une <strong>assurance maladie</strong> durant le stage.</li>
+        <li>Souscrire à une assurance garantissant sa propre responsabilité.</li>
+      </ul>
+    </div>
+
+    <div style="margin-bottom:1.25rem">
+      <div class="sum-label">L'école s'engage à</div>
+      <ul style="margin:0;padding-left:18px;font-size:13px;line-height:2;color:#2a2a28">
+        <li>Suivre le stagiaire pendant toute la durée de son stage.</li>
+        <li>Renseigner l'entreprise dans les démarches administratives.</li>
+      </ul>
+    </div>
+
+    <div style="border-top:.5px solid var(--gray-border);padding-top:1rem;display:flex;flex-direction:column;gap:.75rem">
+
+      <details style="font-size:13px;color:#2a2a28">
+        <summary style="cursor:pointer;font-weight:600;color:var(--blue);padding:4px 0">Art. 1 — Objectifs et durée du stage</summary>
+        <p style="margin:.5rem 0 0 1rem;line-height:1.7;color:#444441">Le stage s'inscrit dans le cadre du projet professionnel de l'étudiant(e). Il a pour but la transposition des connaissances acquises en milieu professionnel et la préparation à l'entrée dans la vie active. Il ne peut en aucun cas être assimilé à un emploi, car l'étudiant(e) est encore en apprentissage.</p>
+      </details>
+
+      <details style="font-size:13px;color:#2a2a28">
+        <summary style="cursor:pointer;font-weight:600;color:var(--blue);padding:4px 0">Art. 2 — Programme du stage</summary>
+        <p style="margin:.5rem 0 0 1rem;line-height:1.7;color:#444441">Le programme du stage sera établi par l'entreprise, en accord avec l'étudiant(e), en fonction des besoins de ladite entreprise et de l'orientation souhaitée par l'étudiant(e).</p>
+      </details>
+
+      <details style="font-size:13px;color:#2a2a28">
+        <summary style="cursor:pointer;font-weight:600;color:var(--blue);padding:4px 0">Art. 3 — Dates et lieu du stage</summary>
+        <p style="margin:.5rem 0 0 1rem;line-height:1.7;color:#444441">Le stage aura lieu aux dates et à l'adresse précisées ci-dessus. Toutes autres modalités que celles-ci relèvent de la seule responsabilité de l'entreprise et de l'étudiant(e). Le stage doit permettre à l'étudiant(e) de pouvoir suivre l'ensemble du programme de sa formation selon le planning établi.</p>
+      </details>
+
+      <details style="font-size:13px;color:#2a2a28">
+        <summary style="cursor:pointer;font-weight:600;color:var(--blue);padding:4px 0">Art. 4 — Discipline et confidentialité</summary>
+        <p style="margin:.5rem 0 0 1rem;line-height:1.7;color:#444441">Durant son stage, le stagiaire est soumis à la discipline et au règlement interne de l'entreprise. En cas de manquement, la direction de l'entreprise se réserve le droit de mettre fin au contrat de stage après avoir prévenu par écrit l'administration de l'école. Le secret professionnel est de rigueur absolue. Le stagiaire s'engage à ne conserver, emporter ou prendre copie d'aucun document appartenant à l'entreprise, sauf accord exprès de cette dernière. Cet engagement vaut également après l'expiration du stage.</p>
+      </details>
+
+      <details style="font-size:13px;color:#2a2a28">
+        <summary style="cursor:pointer;font-weight:600;color:var(--blue);padding:4px 0">Art. 5 — Période d'essai</summary>
+        <p style="margin:.5rem 0 0 1rem;line-height:1.7;color:#444441">Le stage est conclu pour une durée déterminée et prend fin automatiquement à la fin de la durée convenue. Les parties peuvent prévoir un temps d'essai d'un mois maximum. Pendant la période d'essai, le délai de résiliation est de sept jours. L'entreprise s'engage à prévenir l'école avant de mettre un terme au contrat.</p>
+      </details>
+
+      <details style="font-size:13px;color:#2a2a28">
+        <summary style="cursor:pointer;font-weight:600;color:var(--blue);padding:4px 0">Art. 6 — Rémunération du stage</summary>
+        <p style="margin:.5rem 0 0 1rem;line-height:1.7;color:#444441">L'entreprise propose une rémunération à l'étudiant(e) en fonction de son profil et de son expérience. À l'étranger, la rémunération est à fixer selon les bonnes pratiques en vigueur. Les frais de formation au cursus Campus Genève pourront faire partie de cette rémunération selon entente entre les parties.</p>
+      </details>
+
+      <details style="font-size:13px;color:#2a2a28">
+        <summary style="cursor:pointer;font-weight:600;color:var(--blue);padding:4px 0">Art. 7 — Vacances</summary>
+        <p style="margin:.5rem 0 0 1rem;line-height:1.7;color:#444441">En Suisse, pour tous les stages dépassant 3 mois, le droit aux vacances est obligatoire et ne peut être remplacé par une rémunération. La durée minimale est de 4 semaines annuelles à temps plein. À l'étranger, les vacances sont à fixer selon la réglementation locale.</p>
+      </details>
+
+      <details style="font-size:13px;color:#2a2a28">
+        <summary style="cursor:pointer;font-weight:600;color:var(--blue);padding:4px 0">Art. 8 — Conditions matérielles</summary>
+        <p style="margin:.5rem 0 0 1rem;line-height:1.7;color:#444441">L'entreprise reste seule juge d'un montant éventuellement accordé en gratification (bonus). Les frais de déplacement et d'hébergement engagés par le stagiaire à la demande de l'entreprise seront intégralement pris en charge par l'entreprise. Le montant de l'indemnité est défini préalablement en accord avec les deux parties.</p>
+      </details>
+
+      <details style="font-size:13px;color:#2a2a28">
+        <summary style="cursor:pointer;font-weight:600;color:var(--blue);padding:4px 0">Art. 9 — Statut et couverture sociale du stagiaire</summary>
+        <div style="margin:.5rem 0 0 1rem;line-height:1.7;color:#444441">
+          <p><strong>9.1 Assurance accidents et maladies :</strong> L'étudiant(e) domicilié(e) en Suisse bénéficie de la couverture d'assurance accidents et maladies professionnels de l'entreprise, y compris lors des trajets.</p>
+          <p style="margin-top:.4rem"><strong>9.2 Responsabilité civile privée :</strong> L'étudiant(e) est dans l'obligation de souscrire personnellement une assurance RC privée. Cette garantie ne dégage pas l'entreprise de sa responsabilité dans le cadre des activités du stagiaire.</p>
+          <p style="margin-top:.4rem"><strong>9.3 Assurance automobile :</strong> Lorsque le stagiaire utilise son propre véhicule pour les besoins du stage, il n'est garanti que par l'assurance automobile qu'il a lui-même souscrite. Il est conseillé à l'entreprise de vérifier que le véhicule mis à disposition est couvert pour un stagiaire.</p>
+        </div>
+      </details>
+
+      <details style="font-size:13px;color:#2a2a28">
+        <summary style="cursor:pointer;font-weight:600;color:var(--blue);padding:4px 0">Art. 10 — Rapport de stage / Travail de diplôme</summary>
+        <p style="margin:.5rem 0 0 1rem;line-height:1.7;color:#444441">Durant toute la durée du stage, le responsable de stage suit l'étudiant(e) dans l'entreprise. À l'issue du stage, l'étudiant(e) présente un rapport de stage et le défend devant deux experts lors d'une soutenance orale. Le travail de diplôme est une étape importante qui couronne la formation — il n'est pas nécessairement en lien avec l'entreprise d'accueil.</p>
+      </details>
+
+      <details style="font-size:13px;color:#2a2a28;background:var(--amber-light);border:.5px solid #FAC775;border-radius:8px;padding:8px 12px">
+        <summary style="cursor:pointer;font-weight:600;color:var(--amber);padding:4px 0">Art. 11 — Temps de travail dédié au diplôme ⚠ À convenir avant signature</summary>
+        <p style="margin:.5rem 0 0 1rem;line-height:1.7;color:#444441">Si l'étudiant(e) souhaite bénéficier de plages horaires sur les derniers mois de stage pour avancer sur son travail de diplôme, il/elle doit le demander à l'entreprise <strong>AVANT la signature</strong> de cette convention. Ceci est au bon vouloir du responsable de stage. S'il y a un accord, il doit apparaître dans la présente convention (champ ci-dessus).</p>
+      </details>
+
+      <details style="font-size:13px;color:#2a2a28">
+        <summary style="cursor:pointer;font-weight:600;color:var(--blue);padding:4px 0">Art. 12 — Attitude de l'étudiant(e) en stage</summary>
+        <p style="margin:.5rem 0 0 1rem;line-height:1.7;color:#444441">Il est attendu de l'étudiant(e) un comportement professionnel lors de son stage. Tout comportement inadéquat peut entraîner des sanctions de l'école qui pourrait ne pas valider la totalité des crédits ECTS liés au stage.</p>
+      </details>
+
+      <details style="font-size:13px;color:#2a2a28">
+        <summary style="cursor:pointer;font-weight:600;color:var(--blue);padding:4px 0">Art. 13 — Certificat de stage</summary>
+        <p style="margin:.5rem 0 0 1rem;line-height:1.7;color:#444441">L'entreprise s'engage à remettre un <strong>certificat de stage</strong> à la fin de la période de stage de l'étudiant(e).</p>
+      </details>
+
+      <details style="font-size:13px;color:#2a2a28">
+        <summary style="cursor:pointer;font-weight:600;color:var(--blue);padding:4px 0">Art. 14 — Fin de stage prématurée</summary>
+        <p style="margin:.5rem 0 0 1rem;line-height:1.7;color:#444441">En cas de fin de stage prématurée, seulement pour des raisons valables et validées en amont par l'administration de l'école, un délai de résiliation raisonnable doit être convenu entre les 3 parties. En cas d'abandon sans raisons valables, l'école pourrait ne pas valider la totalité des crédits ECTS liés au stage.</p>
+      </details>
+
+      <details style="font-size:13px;color:#2a2a28">
+        <summary style="cursor:pointer;font-weight:600;color:var(--blue);padding:4px 0">Art. 15 — Contact</summary>
+        <p style="margin:.5rem 0 0 1rem;line-height:1.7;color:#444441">L'administration de l'école reste en contact avec l'étudiant(e) durant toute la durée de son stage et se tient à la disposition de l'entreprise. Joignable au : <strong>+41 22 757 66 86</strong></p>
+      </details>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">Signature</div>
+    <div class="card-title"><div class="card-icon icon-t">✍️</div>Signature du responsable de stage</div>
+    <div class="sign-zone">
+      <label style="font-size:13px;font-weight:500;color:#444441;margin-bottom:7px;display:block">Signez dans le cadre</label>
+      <canvas class="sig-canvas" id="sig-ent" width="680" height="90"></canvas>
+      <div class="sig-hint">Maintenez le clic et dessinez votre signature</div>
+      <button class="sig-clear" onclick="clearSig('sig-ent')">✕ Effacer</button>
+    </div>
+  </div>
+
+  <div id="e-error" class="info red" style="display:none"></div>
+  <div class="btn-row">
+    <button class="btn btn-primary" id="btn-ent" onclick="submitEntreprise()">Envoyer à l'école →</button>
+  </div>
+</div>
+
+<!-- ── ÉCOLE ────────────────────────────────────────────────── -->
+<div class="screen" id="s-ecole">
+  <div class="info blue">ℹ Vérifiez le récapitulatif complet de la convention. Signez pour finaliser et déclencher l'envoi du PDF aux 3 parties.</div>
+
+  <div class="card">
+    <div class="eyebrow">Récapitulatif complet</div>
+    <div class="card-title"><div class="card-icon icon-b">📄</div>Convention — à valider par l'école</div>
+    <div style="margin-bottom:1.25rem">
+      <div class="sum-label">Étudiant·e</div>
+      <div class="sum-row"><span class="sk">Nom complet</span><span class="sv" id="sum-nom">—</span></div>
+      <div class="sum-row"><span class="sk">Date de naissance</span><span class="sv" id="sum-ddn">—</span></div>
+      <div class="sum-row"><span class="sk">Adresse</span><span class="sv" id="sum-adresse">—</span></div>
+      <div class="sum-row"><span class="sk">E-mail</span><span class="sv" id="sum-email">—</span></div>
+      <div class="sum-row"><span class="sk">Formation</span><span class="sv" id="sum-formation">—</span></div>
+    </div>
+    <div style="margin-bottom:1.25rem">
+      <div class="sum-label">Entreprise</div>
+      <div class="sum-row"><span class="sk">Entreprise</span><span class="sv" id="sum-ent-nom">—</span></div>
+      <div class="sum-row"><span class="sk">Adresse</span><span class="sv" id="sum-ent-adresse">—</span></div>
+      <div class="sum-row"><span class="sk">Responsable</span><span class="sv" id="sum-ent-resp">—</span></div>
+      <div class="sum-row"><span class="sk">E-mail</span><span class="sv" id="sum-ent-email">—</span></div>
+    </div>
+    <div>
+      <div class="sum-label">Stage</div>
+      <div class="sum-row"><span class="sk">Période</span><span class="sv" id="sum-periode">—</span></div>
+      <div class="sum-row"><span class="sk">Fonction</span><span class="sv" id="sum-sfct">—</span></div>
+      <div class="sum-row"><span class="sk">Rémunération</span><span class="sv" id="sum-remun">—</span></div>
+      <div class="sum-row"><span class="sk">Taux</span><span class="sv" id="sum-taux">—</span></div>
+      <div class="sum-row"><span class="sk">Missions</span><span class="sv" id="sum-missions" style="white-space:pre-wrap">—</span></div>
+      <div class="sum-row"><span class="sk">Lieu de signature</span><span class="sv" id="sum-lieu">—</span></div>
+      <div class="sum-row" id="sum-row-diplome" style="display:none"><span class="sk">Art. 11 — Diplôme</span><span class="sv" id="sum-temps-diplome" style="white-space:pre-wrap">—</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">Signatures reçues</div>
+    <div class="card-title"><div class="card-icon icon-b">✒️</div>Signatures existantes</div>
+    <div class="sig-row-final">
+      <div class="sig-cell"><strong>Étudiant·e</strong><canvas id="disp-sig-stu" width="160" height="50" style="display:block;margin:0 auto 4px;border:.5px solid var(--gray-border);border-radius:4px;background:white"></canvas><div style="font-size:11px;color:var(--teal);font-weight:500" id="disp-stu-name">—</div></div>
+      <div class="sig-cell"><strong>Entreprise</strong><canvas id="disp-sig-ent" width="160" height="50" style="display:block;margin:0 auto 4px;border:.5px solid var(--gray-border);border-radius:4px;background:white"></canvas><div style="font-size:11px;color:var(--teal);font-weight:500" id="disp-ent-name">—</div></div>
+      <div class="sig-cell"><strong>École</strong><canvas id="sig-ecole" width="160" height="50" style="display:block;margin:0 auto 4px;cursor:crosshair;touch-action:none;border:.5px dashed #B4B2A9;border-radius:4px;background:white"></canvas><div style="font-size:11px;color:var(--gray)">À signer ci-dessus</div><button class="sig-clear" onclick="clearSig('sig-ecole')">✕ Effacer</button></div>
+    </div>
+  </div>
+
+  <div id="eco-error" class="info red" style="display:none"></div>
+  <div class="btn-row">
+    <button class="btn btn-success" id="btn-eco" onclick="submitEcole()">✓ Finaliser et envoyer le PDF aux 3 parties</button>
+  </div>
+</div>
+
+<!-- ── FINAL ────────────────────────────────────────────────── -->
+<div class="screen" id="s-final">
+  <div class="success-banner">
+    <div class="success-icon">🎉</div>
+    <div class="success-title">Convention finalisée !</div>
+    <div class="success-sub">Le PDF signé par les 3 parties a été envoyé à l'étudiant·e, à l'entreprise et à l'école.</div>
+  </div>
+  <div class="card">
+    <div class="sum-label">E-mails envoyés à</div>
+    <div id="final-recipients" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"></div>
+  </div>
+</div>
+
+<!-- ── ERREUR générique ─────────────────────────────────────── -->
+<div class="screen" id="s-error-page">
+  <div class="card">
+    <div class="info red" id="global-error-msg">Une erreur est survenue.</div>
+  </div>
+</div>
+
+</main>
+
+<!-- jsPDF depuis CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+'use strict';
+// ─── État global ──────────────────────────────────────────────────────────────
+let D = {};  // données convention
+let currentToken = null;
+let currentRoute = 'etudiant';
+
+// ─── Routing au chargement ────────────────────────────────────────────────────
+(function init() {
+  const params = new URLSearchParams(location.search);
+  const path = location.pathname;
+  const token = params.get('token');
+
+  if (path.startsWith('/entreprise') && token) {
+    currentRoute = 'entreprise';
+    currentToken = token;
+    loadEntreprise(token);
+  } else if (path.startsWith('/ecole') && token) {
+    currentRoute = 'ecole';
+    currentToken = token;
+    loadEcole(token);
+  } else {
+    showScreen('s-etudiant');
+    setStep(1);
+  }
+  initAllSigPads();
+  initFormationToggle();
+})();
+
+// ─── Progress bar ─────────────────────────────────────────────────────────────
+function setStep(n) {
+  const labels = ['', 'Étudiant·e', 'Entreprise', 'École', 'Finalisé'];
+  document.getElementById('role-tag').textContent = `Étape ${n} — ${labels[n]}`;
+  for (let i = 1; i <= 4; i++) {
+    const sc = document.getElementById('sc' + i);
+    const sl = document.getElementById('sl' + i);
+    sc.className = 'step-circle' + (i < n ? ' done' : i === n ? ' active' : '');
+    sl.className = 'step-label' + (i < n ? ' done' : i === n ? ' active' : '');
+    sc.textContent = (i < n || i === 4) ? '✓' : i;
+    if (i < 4) {
+      document.getElementById('cn' + i).className = 'step-conn' + (i < n ? ' done' : '');
+    }
+  }
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showError(containerId, msg) {
+  const el = document.getElementById(containerId);
+  if (el) { el.style.display = 'flex'; el.textContent = '⚠ ' + msg; }
+}
+function hideError(containerId) {
+  const el = document.getElementById(containerId);
+  if (el) el.style.display = 'none';
+}
+
+// ─── Signatures ───────────────────────────────────────────────────────────────
+function initSigPad(id) {
+  const c = document.getElementById(id);
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  let drawing = false;
+  function pos(e) {
+    const r = c.getBoundingClientRect();
+    const src = e.touches ? e.touches[0] : e;
+    return { x: (src.clientX - r.left) * (c.width / r.width), y: (src.clientY - r.top) * (c.height / r.height) };
+  }
+  c.addEventListener('mousedown', e => { drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+  c.addEventListener('mousemove', e => { if (!drawing) return; const p = pos(e); ctx.lineWidth = 2; ctx.strokeStyle = '#1a1a18'; ctx.lineCap = 'round'; ctx.lineTo(p.x, p.y); ctx.stroke(); });
+  c.addEventListener('mouseup', () => drawing = false);
+  c.addEventListener('mouseleave', () => drawing = false);
+  c.addEventListener('touchstart', e => { e.preventDefault(); drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+  c.addEventListener('touchmove', e => { e.preventDefault(); if (!drawing) return; const p = pos(e); ctx.lineWidth = 2; ctx.strokeStyle = '#1a1a18'; ctx.lineCap = 'round'; ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
+  c.addEventListener('touchend', () => drawing = false);
+}
+function initAllSigPads() { ['sig-stu','sig-ent','sig-ecole'].forEach(initSigPad); }
+
+function clearSig(id) {
+  const c = document.getElementById(id);
+  if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
+}
+function isSigEmpty(id) {
+  const c = document.getElementById(id);
+  if (!c) return true;
+  const d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height).data;
+  for (let i = 3; i < d.length; i += 4) if (d[i] > 0) return false;
+  return true;
+}
+function drawSigOnCanvas(dataURL, targetId) {
+  const c = document.getElementById(targetId);
+  if (!c || !dataURL) return;
+  const img = new Image();
+  img.onload = () => {
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+  };
+  img.src = dataURL;
+}
+
+// ─── Formation toggles ────────────────────────────────────────────────────────
+function initFormationToggle() {
+  document.querySelectorAll('.fopt input[type=radio]').forEach(r => {
+    r.addEventListener('change', () => {
+      document.querySelectorAll('.fopt').forEach(o => o.classList.remove('sel'));
+      r.closest('.fopt').classList.add('sel');
+    });
+  });
+}
+
+// ─── Format date ──────────────────────────────────────────────────────────────
+function fmtDate(d) {
+  if (!d) return '—';
+  try { return new Date(d).toLocaleDateString('fr-CH', { day: '2-digit', month: '2-digit', year: 'numeric' }); } catch { return d; }
+}
+
+// ─── API helper ───────────────────────────────────────────────────────────────
+async function api(method, url, body) {
+  const opts = { method, headers: { 'Content-Type': 'application/json' } };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(url, opts);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || 'Erreur serveur');
+  return data;
+}
+
+// ─── ÉTUDIANT — Submit ────────────────────────────────────────────────────────
+async function submitEtudiant() {
+  hideError('s-error');
+  const nom      = document.getElementById('s-nom').value.trim();
+  const prenom   = document.getElementById('s-prenom').value.trim();
+  const ddn      = document.getElementById('s-ddn').value;
+  const email    = document.getElementById('s-email').value.trim();
+  const adresse  = document.getElementById('s-adresse').value.trim();
+  const tel      = document.getElementById('s-tel').value.trim();
+  const entEmail = document.getElementById('s-ent-email').value.trim();
+  const formation = document.querySelector('input[name=formation]:checked')?.value;
+
+  if (!nom || !prenom || !email || !adresse || !entEmail || !formation) {
+    return showError('s-error', 'Merci de remplir tous les champs obligatoires (*).');
+  }
+  if (!email.includes('@') || !entEmail.includes('@')) {
+    return showError('s-error', 'Adresse e-mail invalide.');
+  }
+  if (isSigEmpty('sig-stu')) {
+    return showError('s-error', 'Merci de signer dans le cadre prévu.');
+  }
+
+  const btn = document.getElementById('btn-stu');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Envoi en cours…';
+
+  try {
+    const signature = document.getElementById('sig-stu').toDataURL();
+    await api('POST', '/api/etudiant', {
+      stuNom: nom, stuPrenom: prenom, stuDdn: ddn,
+      stuEmail: email, stuAdresse: adresse, stuTel: tel,
+      formation, entEmailHint: entEmail, signature
+    });
+    setStep(2);
+    showScreen('s-sent');
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = 'Envoyer à l\'entreprise →';
+    showError('s-error', err.message);
+  }
+}
+
+// ─── ENTREPRISE — Load ────────────────────────────────────────────────────────
+async function loadEntreprise(token) {
+  try {
+    const conv = await api('GET', `/api/convention/entreprise/${token}`);
+    document.getElementById('r-nom').textContent = conv.stu_nom || '—';
+    document.getElementById('r-prenom').textContent = conv.stu_prenom || '—';
+    document.getElementById('r-formation').textContent = conv.stu_formation || '—';
+    D.conv = conv;
+    setStep(2);
+    showScreen('s-entreprise');
+  } catch (err) {
+    document.getElementById('global-error-msg').textContent = '⚠ ' + err.message;
+    showScreen('s-error-page');
+  }
+}
+
+// ─── ENTREPRISE — Submit ──────────────────────────────────────────────────────
+async function submitEntreprise() {
+  hideError('e-error');
+  const entNom    = document.getElementById('e-nom').value.trim();
+  const entAdresse= document.getElementById('e-adresse').value.trim();
+  const entResp   = document.getElementById('e-resp').value.trim();
+  const entFct    = document.getElementById('e-fct').value.trim();
+  const entEmail  = document.getElementById('e-email').value.trim();
+  const entTel    = document.getElementById('e-tel').value.trim();
+  const debut     = document.getElementById('e-debut').value;
+  const fin       = document.getElementById('e-fin').value;
+  const sfct      = document.getElementById('e-sfct').value.trim();
+  const missions  = document.getElementById('e-missions').value.trim();
+  const lieu      = document.getElementById('e-lieu').value.trim();
+  const tempsDiplome = document.getElementById('e-temps-diplome').value.trim();
+
+  if (!entNom || !entAdresse || !entResp || !entFct || !entEmail || !debut || !fin || !sfct || !missions || !lieu) {
+    return showError('e-error', 'Merci de remplir tous les champs obligatoires (*).');
+  }
+  if (isSigEmpty('sig-ent')) {
+    return showError('e-error', 'Merci de signer dans le cadre prévu.');
+  }
+
+  const btn = document.getElementById('btn-ent');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Envoi en cours…';
+
+  try {
+    const signature = document.getElementById('sig-ent').toDataURL();
+    await api('POST', `/api/convention/entreprise/${currentToken}`, {
+      entNom, entAdresse, entResp, entFonction: entFct, entEmail, entTel,
+      stageDebut: debut, stageFin: fin,
+      stageRemun: document.getElementById('e-remun').value.trim() || 'Non précisée',
+      stageTaux: document.getElementById('e-taux').value || 'Non précisé',
+      stageFonction: sfct,
+      stageEssai: document.getElementById('e-essai').value.trim(),
+      stageVacances: document.getElementById('e-vacances').value,
+      stageAvantages: document.getElementById('e-avantages').value.trim(),
+      stageMissions: missions,
+      stageLieu: lieu,
+      stageTempsDiplome: tempsDiplome,
+      signature
+    });
+    setStep(3);
+    showScreen('s-sent');
+    document.querySelector('#s-sent .success-title').textContent = 'Envoyé à l\'école !';
+    document.querySelector('#s-sent .success-sub').textContent = 'L\'administration de l\'école reçoit un lien pour valider et signer la convention.';
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = 'Envoyer à l\'école →';
+    showError('e-error', err.message);
+  }
+}
+
+// ─── ÉCOLE — Load ─────────────────────────────────────────────────────────────
+async function loadEcole(token) {
+  try {
+    const conv = await api('GET', `/api/convention/ecole/${token}`);
+    D.conv = conv;
+
+    // Remplir résumé
+    document.getElementById('sum-nom').textContent = `${conv.stu_prenom} ${conv.stu_nom}`;
+    document.getElementById('sum-ddn').textContent = fmtDate(conv.stu_ddn);
+    document.getElementById('sum-adresse').textContent = conv.stu_adresse || '—';
+    document.getElementById('sum-email').textContent = conv.stu_email || '—';
+    document.getElementById('sum-formation').textContent = conv.stu_formation || '—';
+    document.getElementById('sum-ent-nom').textContent = conv.ent_nom || '—';
+    document.getElementById('sum-ent-adresse').textContent = conv.ent_adresse || '—';
+    document.getElementById('sum-ent-resp').textContent = conv.ent_resp || '—';
+    document.getElementById('sum-ent-email').textContent = conv.ent_email || '—';
+    document.getElementById('sum-periode').textContent = `${fmtDate(conv.stage_debut)} → ${fmtDate(conv.stage_fin)}`;
+    document.getElementById('sum-sfct').textContent = conv.stage_fonction || '—';
+    document.getElementById('sum-remun').textContent = conv.stage_remun || '—';
+    document.getElementById('sum-taux').textContent = conv.stage_taux || '—';
+    document.getElementById('sum-missions').textContent = conv.stage_missions || '—';
+    document.getElementById('sum-lieu').textContent = conv.stage_lieu || '—';
+    if (conv.stage_temps_diplome) {
+      document.getElementById('sum-row-diplome').style.display = 'flex';
+      document.getElementById('sum-temps-diplome').textContent = conv.stage_temps_diplome;
+    }
+    document.getElementById('disp-stu-name').textContent = `${conv.stu_prenom} ${conv.stu_nom}`;
+    document.getElementById('disp-ent-name').textContent = conv.ent_resp || conv.ent_nom;
+
+    // Afficher signatures reçues
+    setTimeout(() => {
+      drawSigOnCanvas(conv.stu_signature, 'disp-sig-stu');
+      drawSigOnCanvas(conv.ent_signature, 'disp-sig-ent');
+    }, 100);
+
+    setStep(3);
+    showScreen('s-ecole');
+    initSigPad('sig-ecole');
+  } catch (err) {
+    document.getElementById('global-error-msg').textContent = '⚠ ' + err.message;
+    showScreen('s-error-page');
+  }
+}
+
+// ─── ÉCOLE — Submit + génération PDF ─────────────────────────────────────────
+async function submitEcole() {
+  hideError('eco-error');
+  if (isSigEmpty('sig-ecole')) {
+    return showError('eco-error', 'Merci d\'apposer la signature de l\'école.');
+  }
+
+  const btn = document.getElementById('btn-eco');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Génération PDF et envoi…';
+
+  try {
+    const ecoleSignature = document.getElementById('sig-ecole').toDataURL();
+    const pdfBase64 = await generatePDF(D.conv, ecoleSignature);
+
+    await api('POST', `/api/convention/ecole/${currentToken}`, {
+      signature: ecoleSignature,
+      pdfBase64
+    });
+
+    // Afficher page finale
+    const conv = D.conv;
+    const recipients = document.getElementById('final-recipients');
+    [
+      { icon: '👤', name: `${conv.stu_prenom} ${conv.stu_nom}`, email: conv.stu_email },
+      { icon: '🏢', name: conv.ent_nom, email: conv.ent_email },
+      { icon: '🎓', name: 'GIT / ESTIAM Administration', email: 'administration@git.swiss' },
+    ].forEach(p => {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--teal-light);border-radius:8px;font-size:13px';
+      row.innerHTML = `<span style="font-size:18px">${p.icon}</span><div><div style="font-weight:500;color:#085041">${p.name}</div><div style="color:var(--teal)">${p.email}</div></div><span style="margin-left:auto;font-size:11px;background:var(--teal);color:white;padding:3px 9px;border-radius:4px">Envoyé ✓</span>`;
+      recipients.appendChild(row);
+    });
+
+    setStep(4);
+    showScreen('s-final');
+  } catch (err) {
+    btn.disabled = false;
+    btn.innerHTML = '✓ Finaliser et envoyer le PDF aux 3 parties';
+    showError('eco-error', err.message);
+  }
+}
+
+// ─── Chargement image en base64 ──────────────────────────────────────────────
+async function loadImageBase64(url) {
+  try {
+    const res = await fetch(url);
+    const blob = await res.blob();
+    return await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  } catch { return null; }
+}
+
+// ─── Génération PDF avec jsPDF ────────────────────────────────────────────────
+async function generatePDF(conv, ecoleSignature) {
+  // Charger les logos
+  const [logoGITData, logoESTData] = await Promise.all([
+    loadImageBase64('/images/Logo%20GIT.png'),
+    loadImageBase64('/images/Logo%20Satom.png'),
+  ]);
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  const W = 210;
+  const margin = 20;
+  let y = 20;
+
+  function line(x1, y1, x2, y2, color) {
+    doc.setDrawColor(...(color || [211, 209, 199]));
+    doc.setLineWidth(0.3);
+    doc.line(x1, y1, x2, y2);
+  }
+  function rect(x, ry, w, h, fill) {
+    doc.setFillColor(...(fill || [230, 241, 251]));
+    doc.setDrawColor(200, 200, 200);
+    doc.setLineWidth(0.3);
+    doc.roundedRect(x, ry, w, h, 2, 2, 'FD');
+  }
+  let withLegalHeader = false;
+  function newPage() {
+    doc.addPage();
+    if (withLegalHeader) {
+      doc.setFillColor(245, 244, 240);
+      doc.rect(0, 0, W, 12, 'F');
+      doc.setFontSize(8); doc.setFont('helvetica', 'normal'); doc.setTextColor(95, 94, 90);
+      doc.text('Convention de Stage - GIT x ESTIAM Campus Geneve', W / 2, 8, { align: 'center' });
+      y = 18;
+    } else {
+      y = 20;
+    }
+  }
+  function checkPageBreak(needed) {
+    if (y + needed > 270) newPage();
+  }
+
+  // ── En-tête : zone blanche avec logos ────────────────────────────────────────
+  doc.setFillColor(255, 255, 255);
+  doc.rect(0, 0, W, 35, 'F');
+  // Bordure inférieure fine
+  doc.setDrawColor(211, 209, 199); doc.setLineWidth(0.4);
+  doc.line(0, 35, W, 35);
+
+  if (logoGITData)  { try { doc.addImage(logoGITData,  'PNG', margin,          6, 46, 20); } catch {} }
+  if (logoESTData)  { try { doc.addImage(logoESTData,  'PNG', W - margin - 46, 6, 46, 20); } catch {} }
+
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(40, 40, 40);
+  doc.text('CAMPUS GENEVE', W / 2, 29, { align: 'center' });
+
+  // ── Bandeau titre bleu ────────────────────────────────────────────────────────
+  y = 38;
+  doc.setFillColor(24, 95, 165);
+  doc.rect(margin, y, W - 2 * margin, 20, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(15); doc.setFont('helvetica', 'bold');
+  doc.text('CONVENTION DE STAGE', W / 2, y + 8, { align: 'center' });
+  doc.setFontSize(9); doc.setFont('helvetica', 'normal');
+  doc.text("Stage d'Integration Professionnelle  -  GIT x ESTIAM Campus Geneve", W / 2, y + 15, { align: 'center' });
+  y += 26;
+
+  function section(title, color) {
+    checkPageBreak(14);
+    rect(margin, y, W - 2 * margin, 9, color || [225, 245, 238]);
+    doc.setTextColor(8, 80, 65);
+    doc.setFontSize(10); doc.setFont('helvetica', 'bold');
+    doc.text(title, margin + 4, y + 6);
+    y += 13;
+    doc.setTextColor(30, 30, 26);
+    doc.setFont('helvetica', 'normal');
+  }
+  const valueX = 90;
+  function field(label, value) {
+    checkPageBreak(9);
+    doc.setFontSize(9); doc.setTextColor(80, 79, 76); doc.setFont('helvetica', 'bold');
+    doc.text(label + ' :', margin, y);
+    doc.setTextColor(25, 25, 22); doc.setFont('helvetica', 'normal');
+    const val = String(value || '—');
+    const lines = doc.splitTextToSize(val, W - valueX - margin);
+    doc.text(lines, valueX, y);
+    y += Math.max(7, lines.length * 5.5);
+    doc.setDrawColor(220, 218, 210); doc.setLineWidth(0.25);
+    doc.line(margin, y - 1, W - margin, y - 1);
+    y += 3;
+  }
+
+  // Étudiant
+  section('Étudiant·e', [230, 241, 251]);
+  field('Nom complet', `${conv.stu_prenom} ${conv.stu_nom}`);
+  field('Date de naissance', fmtDate(conv.stu_ddn));
+  field('Adresse', conv.stu_adresse);
+  field('E-mail', conv.stu_email);
+  field('Téléphone', conv.stu_tel);
+  field('Formation', conv.stu_formation);
+  y += 4;
+
+  // Entreprise
+  section('Entreprise');
+  field('Entreprise', conv.ent_nom);
+  field('Adresse', conv.ent_adresse);
+  field('Responsable', conv.ent_resp);
+  field('Fonction', conv.ent_fonction);
+  field('E-mail', conv.ent_email);
+  field('Téléphone', conv.ent_tel);
+  y += 4;
+
+  // Stage
+  section('Conditions du stage');
+  field('Début du stage', fmtDate(conv.stage_debut));
+  field('Fin du stage', fmtDate(conv.stage_fin));
+  field('Fonction stagiaire', conv.stage_fonction);
+  field('Rémunération brute', conv.stage_remun);
+  field('Taux d\'occupation', conv.stage_taux);
+  if (conv.stage_essai) field('Période d\'essai', conv.stage_essai);
+  if (conv.stage_vacances) field('Vacances (jours)', conv.stage_vacances);
+  if (conv.stage_avantages) field('Autres avantages', conv.stage_avantages);
+  y += 4;
+
+  // Missions
+  checkPageBreak(20);
+  section('Missions principales');
+  doc.setFontSize(9);
+  const missionLines = doc.splitTextToSize(conv.stage_missions || '—', W - 2 * margin - 4);
+  missionLines.forEach(l => {
+    checkPageBreak(6);
+    doc.text(l, margin + 2, y);
+    y += 5;
+  });
+  y += 6;
+
+  // Note annexe
+  checkPageBreak(10);
+  doc.setFontSize(8); doc.setFont('helvetica', 'italic'); doc.setTextColor(130, 100, 60);
+  doc.text('Cahier des charges en annexe souhaite', margin, y);
+  y += 5;
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(30, 30, 26);
+  const clauseLines = doc.splitTextToSize('Ce stage etant obligatoire, le stagiaire est lie aux clauses de la presente convention :', W - 2 * margin);
+  doc.text(clauseLines, margin, y);
+  y += clauseLines.length * 5 + 6;
+
+  // ─── Helpers contenu légal ───────────────────────────────────────────────────
+  function legalPara(text) {
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(50, 50, 45);
+    const lines = doc.splitTextToSize(text, W - 2 * margin);
+    lines.forEach(l => { checkPageBreak(5); doc.text(l, margin, y); y += 4.5; });
+    y += 3;
+  }
+  function legalBullet(text) {
+    checkPageBreak(6);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(50, 50, 45);
+    doc.text('-', margin + 3, y);
+    const lines = doc.splitTextToSize(text, W - 2 * margin - 10);
+    doc.text(lines, margin + 9, y);
+    y += lines.length * 4.5 + 1.5;
+  }
+  function legalSubHead(text) {
+    checkPageBreak(10);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(163, 45, 45);
+    doc.text(text, margin, y); y += 7;
+    doc.setFont('helvetica', 'normal'); doc.setTextColor(50, 50, 45);
+  }
+  function artTitle(text) {
+    checkPageBreak(14); y += 3;
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(30, 30, 26);
+    doc.text(text, margin, y); y += 6;
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(50, 50, 45);
+  }
+
+  // ─── DEVOIRS ET PRESTATIONS ──────────────────────────────────────────────────
+  withLegalHeader = true;
+  newPage();
+
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(30, 30, 26);
+  doc.text('DEVOIRS ET PRESTATIONS DES PARTIES', margin, y); y += 9;
+
+  legalPara("Le stage de formation a pour objectif de permettre l'application pratique de l'enseignement dispense a l'ecole. Pour que cette integration soit reussie, une convention de stage est signee entre l'entreprise et la direction de l'ecole. C'est un engagement moral et ecrit, precisant les droits et devoirs de chaque partie, ainsi que le cadre du stage.");
+  legalPara("La convention est signee par 3 parties : l'entreprise, l'etudiant(e) et l'ecole.");
+
+  legalSubHead("L'ENTREPRISE S'ENGAGE A :");
+  legalBullet("Obtenir les autorisations de travail necessaires aupres de l'autorite cantonale competente concernant le stagiaire engage.");
+  legalBullet("Accueillir le stagiaire et lui donner les moyens de reussir sa mission.");
+  legalBullet("Designer un tuteur experimente, charge de guider et de conseiller le stagiaire.");
+  legalBullet("Informer le stagiaire sur les objectifs a atteindre avec un cahier des charges precis.");
+  legalBullet("Mettre a sa disposition les outils et instruments necessaires a la reussite de sa tache.");
+  legalBullet("Etablir une attestation de stage a la fin de celui-ci.");
+  legalBullet("Annoncer le stagiaire a son assurance accident.");
+  y += 2;
+
+  legalSubHead("LE STAGIAIRE S'ENGAGE A :");
+  legalBullet("Accomplir les taches qui lui sont confiees par l'entreprise avec soin et selon ses competences.");
+  legalBullet("Se conformer aux regles et directives de l'entreprise.");
+  legalBullet("Observer un devoir de diligence et de discretion a l'egard de l'entreprise en respectant notamment une obligation de confidentialite definie par celle-ci.");
+  legalBullet("Prendre les mesures necessaires pour etre couvert(e) durant son stage par une assurance maladie.");
+  legalBullet("Souscrire a une assurance garantissant sa propre responsabilite.");
+  y += 2;
+
+  legalSubHead("L'ECOLE S'ENGAGE A :");
+  legalBullet("Suivre le stagiaire pendant toute la duree de son stage.");
+  legalBullet("Renseigner l'entreprise dans les demarches administratives.");
+  y += 4;
+
+  // ─── ARTICLES 1-15 ───────────────────────────────────────────────────────────
+  artTitle('ART 1 : OBJECTIFS ET DUREE DU STAGE');
+  legalPara("Le stage s'inscrit dans le cadre du projet professionnel de l'etudiant(e). Il a pour but la transposition des connaissances acquises en milieu professionnel, et la preparation a l'entree dans la vie active. Il ne peut en aucun cas etre assimile a un emploi, car l'etudiant(e) est encore en apprentissage.");
+
+  artTitle('ART 2 : PROGRAMME DU STAGE');
+  legalPara("Le programme du stage sera etabli par l'entreprise, en accord avec l'etudiant(e), en fonction des besoins de ladite entreprise et de l'orientation souhaitee par l'etudiant(e).");
+
+  artTitle('ART 3 : DATES ET LIEU DU STAGE');
+  legalPara("Le stage aura lieu aux dates et a l'adresse precisees ci-dessus. Toutes autres modalites que celles-ci relevent de la seule responsabilite de l'entreprise et de l'etudiant(e). Le stage doit permettre a l'etudiant(e) de pouvoir suivre l'ensemble du programme de sa formation selon le planning etabli.");
+
+  artTitle('ART 4 : DISCIPLINE ET CONFIDENTIALITE');
+  legalPara("Durant son stage, le stagiaire est soumis a la discipline et au reglement interne de l'entreprise. En cas de manquement a la discipline, la direction de l'entreprise se reserve le droit de mettre fin au contrat de stage, apres avoir prevenu au prealable et par ecrit l'administration de l'ecole. Avant le depart du stagiaire, l'entreprise doit s'assurer que l'ecole a bien recu ce courrier. Le secret professionnel est de rigueur absolue. Le stagiaire prend donc l'engagement de n'utiliser en aucun cas les informations recueillies pour en faire l'objet de publication, ou communication a des tiers, sans accord prealable de la direction de l'entreprise. Cet engagement vaudra non seulement pour la duree du stage, mais egalement apres son expiration. Le stagiaire s'engage a ne conserver, emporter, ou prendre copie d'aucun document, de quelque nature que ce soit, appartenant a l'entreprise, sauf accord expres de cette derniere.");
+
+  artTitle("ART 5 : PERIODE D'ESSAI");
+  legalPara("Le stage est conclu pour une duree determinee, il prend fin automatiquement a la fin de la duree convenue. Les parties peuvent prevoir un temps d'essai d'un mois maximum, a mentionner sur la presente convention. Pendant la periode d'essai, le delai de resiliation est de sept jours. L'entreprise s'engage a prevenir l'ecole avant de mettre un terme au contrat de l'etudiant.");
+
+  artTitle('ART 6 : REMUNERATION DU STAGE');
+  legalPara("L'entreprise propose une remuneration a l'etudiant(e), en fonction de son profil et de son experience. A l'etranger, la remuneration est a fixer selon les bonnes pratiques en vigueur. Les frais de formation au cursus Campus Geneve pourront faire partie de cette remuneration selon entente entre l'entreprise et l'etudiant(e).");
+
+  artTitle('ART 7 : VACANCES');
+  legalPara("En Suisse, pour tous les stages qui depassent une periode de 3 mois, le droit aux vacances est obligatoire (et ne peut etre remplace par une remuneration). Pour rappel, la duree minimale de vacances annuelles est de 4 semaines, a temps plein. A l'etranger, les vacances sont a fixer selon la reglementation.");
+
+  artTitle('ART 8 : CONDITIONS MATERIELLES');
+  legalPara("L'entreprise reste seule juge d'un montant eventuellement accorde en gratification (bonus) pour recompenser un travail particulierement apprecie. Les frais de deplacement et d'hebergement engages par le stagiaire a la demande de l'entreprise seront integralement pris en charge par l'entreprise. Le montant eventuel de l'indemnite que l'entreprise souhaite accorder au stagiaire est defini prealablement en accord avec les deux parties (entreprise/stagiaire).");
+
+  artTitle('ART 9 : STATUT ET COUVERTURE SOCIALE DU STAGIAIRE');
+  legalPara("9.1 Couverture d'assurance accidents et maladies professionnels : L'etudiant(e) domicilie(e) en Suisse beneficie de la couverture d'assurance accidents et maladies professionnels de l'entreprise, y compris lors de trajets pour se rendre dans l'entreprise.");
+  legalPara("9.2 Assurance en matiere de responsabilite civile privee : L'etudiant(e) est dans l'obligation de souscrire personnellement une assurance en matiere de responsabilite civile privee. Cette garantie ne saurait toutefois degager l'entreprise de sa responsabilite dans le cadre des activites du stagiaire liees a l'entreprise.");
+  legalPara("9.3 Assurance automobile : Lorsque le stagiaire utilise son propre vehicule pour les besoins de son stage, il n'est garanti que par l'assurance automobile qu'il a lui-meme souscrite. Il est conseille a l'entreprise de verifier que la police d'assurance du vehicule mis a disposition couvre son utilisation par un stagiaire.");
+
+  artTitle('ART 10 : RAPPORT DE STAGE / TRAVAIL DE DIPLOME');
+  legalPara("Durant toute la duree du stage, le responsable de stage suit l'etudiant(e) dans l'entreprise. A l'issue du stage, l'etudiant(e) doit presenter un rapport de stage et le defendre devant deux experts lors d'une soutenance orale. Le mandat est de realiser une presentation qui reflete ses missions au quotidien et son experience en entreprise. Le travail de diplome est une etape importante dans le cursus de formation de l'etudiant(e), qui couronne sa formation. C'est un travail individuel de reflexion portant sur des aspects de la pratique professionnelle. Ce travail n'est pas necessairement en lien avec l'entreprise dans laquelle l'etudiant(e) effectue son stage.");
+
+  artTitle("ART 11 : ATTRIBUTION D'UN TEMPS DE TRAVAIL AUTORISE PENDANT LE STAGE");
+  legalPara("Si l'etudiant(e) souhaite beneficier de plages horaires sur les derniers mois de stage pour pouvoir avancer sur son travail de diplome, il doit le demander a l'entreprise AVANT la signature de cette convention. Ceci est au bon vouloir du responsable de stage. S'il doit y avoir un accord a ce sujet, il doit apparaitre dans la presente convention.");
+  if (conv.stage_temps_diplome) {
+    checkPageBreak(12);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(30, 30, 26);
+    doc.text('Accord convenu (Art. 11) :', margin, y); y += 5;
+    doc.setFont('helvetica', 'normal'); doc.setTextColor(50, 50, 45);
+    const tdLines = doc.splitTextToSize(conv.stage_temps_diplome, W - 2 * margin - 4);
+    doc.text(tdLines, margin + 4, y); y += tdLines.length * 4.5 + 5;
+  }
+
+  artTitle("ART 12 : ATTITUDE DE L'ETUDIANT(E) EN STAGE");
+  legalPara("Il est attendu de l'etudiant(e) un comportement professionnel lors de son stage. Tout comportement inadequat peut entrainer des sanctions de l'ecole qui pourrait ne pas valider la totalite des credits ECTS lies au stage.");
+
+  artTitle('ART 13 : CERTIFICAT DE STAGE');
+  legalPara("L'entreprise s'engage a remettre un certificat de stage a la fin de la periode de stage de l'etudiant(e).");
+
+  artTitle('ART 14 : FIN DE STAGE PREMATUREE');
+  legalPara("En cas de fin du stage prematuree, seulement pour des raisons valables et validees en amont par l'administration de l'ecole, un delai de resiliation raisonnable doit etre convenu entre les 3 parties. En cas d'abandon de stage sans raisons valables, l'administration de l'ecole pourrait ne pas valider la totalite des credits ECTS lies au stage.");
+
+  artTitle('ART 15 : CONTACT');
+  legalPara("L'administration de l'ecole reste en contact avec l'etudiant(e) durant toute la duree de son stage et se tient a la disposition de l'entreprise selon les besoins de cette derniere. Celle-ci est joignable par telephone au : +41 22 757 66 86");
+
+  // ─── SIGNATURES ──────────────────────────────────────────────────────────────
+  withLegalHeader = false;
+  checkPageBreak(90);
+  line(margin, y, W - margin, y, [211, 209, 199]);
+  y += 8;
+
+  // Lieu & Date
+  const sigDate = new Date().toLocaleDateString('fr-CH');
+  const lieuVal = conv.stage_lieu || 'Geneve';
+  doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(30, 30, 26);
+  doc.text('Lieu : ' + lieuVal, margin, y);
+  doc.text('Date : ' + sigDate, W / 2, y);
+  y += 5;
+  doc.setFontSize(8); doc.setFont('helvetica', 'italic'); doc.setTextColor(95, 94, 90);
+  doc.text('(en trois exemplaires dont un remis a chacun des signataires ci-dessous)', margin, y);
+  y += 12;
+
+  const sigY = y;
+  const sigW = (W - 2 * margin - 16) / 3;
+  const sigH = 32;
+  const sigHeaders = ["L'ENTREPRISE", "L'ETUDIANT(E)", "L'ECOLE"];
+  const sigLabels = ['Signature et tampon :', 'Signature :', 'Signature et tampon :'];
+  const sigNames = [conv.ent_resp || conv.ent_nom, `${conv.stu_prenom} ${conv.stu_nom}`, 'GIT / ESTIAM'];
+  const sigs = [conv.ent_signature, conv.stu_signature, ecoleSignature];
+
+  sigHeaders.forEach((h, i) => {
+    const x = margin + i * (sigW + 8);
+    doc.setDrawColor(211, 209, 199); doc.setLineWidth(0.3);
+    doc.rect(x, sigY, sigW, sigH + 22);
+    doc.setFontSize(9); doc.setFont('helvetica', 'bold'); doc.setTextColor(30, 30, 26);
+    doc.text(h, x + sigW / 2, sigY + 5, { align: 'center' });
+    doc.setFontSize(7); doc.setFont('helvetica', 'normal'); doc.setTextColor(95, 94, 90);
+    doc.text(sigLabels[i], x + 3, sigY + 10);
+    if (sigs[i]) {
+      try { doc.addImage(sigs[i], 'PNG', x + 4, sigY + 13, sigW - 8, sigH - 8); } catch {}
+    }
+    doc.setFontSize(8); doc.setFont('helvetica', 'normal'); doc.setTextColor(95, 94, 90);
+    doc.text(sigNames[i], x + sigW / 2, sigY + sigH + 18, { align: 'center' });
+  });
+
+  y = sigY + sigH + 30;
+
+  // Pied de page
+  checkPageBreak(12);
+  line(margin, y, W - margin, y, [211, 209, 199]);
+  y += 5;
+  doc.setFontSize(8); doc.setTextColor(136, 135, 128);
+  doc.text('Campus Geneve - Quai du Seujet 10, 1201 Geneve | Tel. : +41 22 757 66 86 | info@git.swiss | www.genevainstituteoftechnology.com', W / 2, y, { align: 'center' });
+  y += 4;
+  doc.text('Document genere le ' + new Date().toLocaleDateString('fr-CH'), W / 2, y, { align: 'center' });
+
+  const dataUri = doc.output('datauristring');
+  const commaIdx = dataUri.indexOf(',');
+  return commaIdx >= 0 ? dataUri.slice(commaIdx + 1) : dataUri;
+}
+</script>
+</body>
+</html>
